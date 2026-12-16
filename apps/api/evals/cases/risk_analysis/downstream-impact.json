@@ -1,0 +1,34 @@
+{
+  "id": "downstream-impact",
+  "feature": "risk_analysis",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "riskItemId": "99000000-0000-4000-8000-000000000043",
+    "initiatorId": "99000000-0000-4000-8000-000000000001"
+  },
+  "expect": {},
+  "output": {
+    "conclusion": "样机联机复测仍失败，依赖它的联机回归可能无法按原安排开始。",
+    "affected": [
+      {
+        "workItemId": "r2",
+        "why": "依赖上游联机测试稳定性通过。",
+        "citations": ["r1", "r3", "r4"]
+      }
+    ],
+    "deviation": "后续回归有延迟可能，目前无法估计延迟天数。",
+    "suggestions": [
+      {
+        "text": "先复现断连并确认稳定性门槛的复测时间，再核对回归安排。",
+        "confirmBy": "联机测试负责人和回归负责人"
+      }
+    ],
+    "unknowns": "断连根因和下游时间缓冲未知。",
+    "facts": [
+      {
+        "text": "事项和日报都表明联机复测尚未通过。",
+        "citations": ["r3", "r4"]
+      }
+    ]
+  }
+}

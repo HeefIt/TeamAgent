@@ -1,0 +1,28 @@
+{
+  "id": "insufficient-evidence",
+  "feature": "risk_analysis",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "riskItemId": "99000000-0000-4000-8000-000000000042",
+    "initiatorId": "99000000-0000-4000-8000-000000000001"
+  },
+  "expect": {},
+  "output": {
+    "conclusion": "目前无法判断影响范围和是否会延期，缺少抖动复现记录、受影响工作项和当前排期。",
+    "affected": [],
+    "deviation": "现有资料无法估计工期偏差。",
+    "suggestions": [
+      {
+        "text": "补录复现条件与发生时间，关联受影响的工作项。",
+        "confirmBy": "事项处理人"
+      }
+    ],
+    "unknowns": "未掌握故障频次和影响范围。",
+    "facts": [
+      {
+        "text": "已登记偶发抖动待核实。",
+        "citations": ["r1"]
+      }
+    ]
+  }
+}

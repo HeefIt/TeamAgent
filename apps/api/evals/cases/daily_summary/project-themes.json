@@ -1,0 +1,40 @@
+{
+  "id": "project-themes",
+  "feature": "daily_summary",
+  "fixture": "../grouped-project-fixture.json",
+  "params": {
+    "audience": {
+      "type": "team"
+    },
+    "date": "2026-11-16"
+  },
+  "expect": {
+    "splitRecordIds": [
+      "13000000-0000-4000-8000-000000000051",
+      "13000000-0000-4000-8000-000000000052",
+      "13000000-0000-4000-8000-000000000053",
+      "13000000-0000-4000-8000-000000000054",
+      "13000000-0000-4000-8000-000000000055"
+    ]
+  },
+  "output": {
+    "highlights": [],
+    "progress": [
+      {
+        "title": "校验",
+        "scopeId": "r1",
+        "text": "样机校验脚本已通过回归，样例覆盖越界输入。",
+        "citations": ["r1", "r2", "r3"]
+      },
+      {
+        "title": "联调",
+        "scopeId": "r1",
+        "text": "已连接台架并记录联调结果。",
+        "citations": ["r4", "r5"]
+      }
+    ],
+    "blocked": [],
+    "stillOpen": [],
+    "decisionsNeeded": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "missing-requirements",
+  "feature": "intake",
+  "fixture": "../fixture.json",
+  "params": {
+    "assessmentId": "13000000-0000-4000-8000-000000000073",
+    "initiatorId": "13000000-0000-4000-8000-000000000004"
+  },
+  "expect": {},
+  "output": {
+    "breakdown": [],
+    "candidates": [],
+    "conflicts": [],
+    "reusableAssets": [],
+    "conclusion": "insufficient",
+    "risks": [],
+    "gaps": [
+      {
+        "text": "需补充需求正文和交付期限。",
+        "citations": []
+      }
+    ],
+    "adjustments": []
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "at07-milestone-blocker",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000010",
+    "date": "@today"
+  },
+  "expect": {},
+  "output": {
+    "candidates": [
+      {
+        "kind": "risk",
+        "title": "关键验收里程碑有延期风险",
+        "facts": [
+          {
+            "text": "关键里程碑距到期还有两个工作日，校准阻塞未解决，日报显示联调仍卡住。",
+            "citations": ["r2", "r3", "r4"]
+          }
+        ],
+        "impact": "验收所需的关键路径联调可能来不及通过。",
+        "affectedIds": ["r2"],
+        "suggestedLevel": "L3",
+        "levelReason": "未解决的阻塞威胁关键验收里程碑和交付日期。",
+        "suggestedResponse": "请验收负责人确认可用设备和剩余联调时间。",
+        "unknowns": "替代设备能否及时到位尚未确认。",
+        "targetIds": ["r2"]
+      }
+    ]
+  }
+}

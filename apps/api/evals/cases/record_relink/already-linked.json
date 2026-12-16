@@ -1,0 +1,12 @@
+{
+  "id": "already-linked",
+  "feature": "record_relink",
+  "fixture": "../record-relink-fixture.json",
+  "params": {
+    "recordId": "17000000-0000-4000-8000-000000000032",
+    "recordVersion": 1,
+    "initiatorId": "17000000-0000-4000-8000-000000000001"
+  },
+  "expect": {},
+  "output": {}
+}

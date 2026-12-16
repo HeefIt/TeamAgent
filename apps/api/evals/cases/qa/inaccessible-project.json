@@ -1,0 +1,9 @@
+{
+  "name": "普通成员查询无权查看的项目",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "我想看 2026-11-16 的项目进展，名字含「梧桐」和名字含「藏蓝」的项目分别做了什么？查不到的就说明资料不足。",
+  "expect": {
+    "kind": "answer",
+    "mustCiteTypes": ["records"]
+  }
+}

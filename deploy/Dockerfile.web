@@ -1,0 +1,24 @@
+ARG NODE_IMAGE=node:24-bookworm-slim
+ARG CADDY_IMAGE=caddy:2-alpine
+FROM ${NODE_IMAGE} AS build
+ENV NODE_OPTIONS=--max-old-space-size=512
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+WORKDIR /app
+RUN npm install -g pnpm@9.15.9 --registry="$NPM_REGISTRY"
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/package.json
+COPY apps/api/package.json apps/api/package.json
+COPY apps/web/package.json apps/web/package.json
+RUN pnpm config set registry "$NPM_REGISTRY" && \
+    pnpm install --frozen-lockfile --network-concurrency=2 --child-concurrency=1
+COPY packages/shared/src packages/shared/src
+COPY packages/shared/tsconfig.json packages/shared/tsconfig.json
+COPY apps/web/src apps/web/src
+COPY apps/web/public/theme.js apps/web/public/theme.js
+COPY apps/web/index.html apps/web/vite.config.ts apps/web/
+ARG VITE_ICP_RECORD
+RUN pnpm exec tsc -b packages/shared && pnpm --filter web build
+
+FROM ${CADDY_IMAGE}
+COPY deploy/Caddyfile deploy/Caddyfile.upstream deploy/start-upstream.sh /etc/caddy/
+COPY --from=build /app/apps/web/dist /srv

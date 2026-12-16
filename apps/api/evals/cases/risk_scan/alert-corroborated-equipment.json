@@ -1,0 +1,36 @@
+{
+  "id": "alert-corroborated-equipment",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000102",
+    "date": "@workday+0"
+  },
+  "expect": {
+    "expectRoute": "new_model"
+  },
+  "output": {
+    "candidates": [
+      {
+        "kind": "blocker",
+        "title": "温循箱 T-05 故障中断整机测试",
+        "facts": [
+          {
+            "text": "两人的不同日记录均确认温循箱 T-05 无法控温，整机温循测试停滞。",
+            "citations": ["r3", "r4"]
+          }
+        ],
+        "impact": "松径整机温循测试无法按计划启动。",
+        "affectedIds": ["r2"],
+        "suggestedLevel": "L2",
+        "levelReason": "已影响任务的正常推进。",
+        "suggestedResponse": "请设备负责人确认维修窗口及可替代温循箱。",
+        "unknowns": "尚缺故障诊断和修复时间。",
+        "targetIds": ["r2"],
+        "scenario": "resource_unavailable",
+        "primaryTargetId": "r2",
+        "respondBy": "恢复工作前"
+      }
+    ]
+  }
+}

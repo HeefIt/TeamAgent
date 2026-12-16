@@ -1,0 +1,35 @@
+{
+  "name": "api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/src/main.js",
+    "worker": "tsx src/workerLocal.ts",
+    "create-admin": "tsx src/cli/create-admin.ts",
+    "import:oa": "tsx src/cli/import-oa.ts",
+    "test": "vitest run",
+    "eval": "tsx evals/runner.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.9.0",
+    "@earendil-works/pi-ai": "1.9.0",
+    "@fastify/cookie": "11.1.5",
+    "@fastify/rate-limit": "11.2.2",
+    "@node-rs/argon2": "2.2.2",
+    "@teamhub/shared": "workspace:*",
+    "@trpc/server": "11.28.1",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.8",
+    "otplib": "13.6.0",
+    "pg": "8.23.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15",
+    "vitest": "5.1.0"
+  }
+}

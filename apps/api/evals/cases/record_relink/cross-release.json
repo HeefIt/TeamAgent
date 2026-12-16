@@ -1,0 +1,17 @@
+{
+  "id": "cross-release",
+  "feature": "record_relink",
+  "fixture": "../record-relink-fixture.json",
+  "params": {
+    "recordId": "17000000-0000-4000-8000-000000000031",
+    "recordVersion": 1,
+    "initiatorId": "17000000-0000-4000-8000-000000000001"
+  },
+  "expect": {},
+  "output": {
+    "link": {
+      "workItem": "r4",
+      "reason": " 一期校准已完成。\n日报日期与该任务吻合（r4）。 "
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "capability-evidence",
+  "feature": "capability_mining",
+  "fixture": "../fixture.json",
+  "params": {
+    "userId": "13000000-0000-4000-8000-000000000001",
+    "since": null
+  },
+  "expect": {},
+  "output": {
+    "candidates": [
+      {
+        "name": "编写样机校验脚本",
+        "domain": "",
+        "scope": "模拟输入校验",
+        "experience": "编写过校验脚本",
+        "independentScope": "输入校验脚本",
+        "limits": "没有负载测试证据",
+        "evidenceIds": ["r3"]
+      }
+    ]
+  }
+}

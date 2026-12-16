@@ -1,0 +1,39 @@
+ARG NODE_IMAGE=node:24-bookworm-slim
+FROM ${NODE_IMAGE} AS build
+ENV NODE_OPTIONS=--max-old-space-size=512
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+WORKDIR /app
+RUN npm install -g pnpm@9.15.9 --registry="$NPM_REGISTRY"
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/package.json
+COPY apps/api/package.json apps/api/package.json
+COPY apps/web/package.json apps/web/package.json
+RUN pnpm config set registry "$NPM_REGISTRY" && \
+    pnpm install --frozen-lockfile --network-concurrency=2 --child-concurrency=1
+COPY packages/shared/src packages/shared/src
+COPY packages/shared/tsconfig.json packages/shared/tsconfig.json
+COPY apps/api/src apps/api/src
+COPY apps/api/migrations apps/api/migrations
+COPY apps/api/tsconfig.json apps/api/tsconfig.build.json apps/api/
+ARG GOMEMLIMIT
+ARG GOMAXPROCS
+RUN pnpm exec tsc -b packages/shared apps/api/tsconfig.build.json
+RUN pnpm --filter api --prod deploy /runtime
+
+FROM build AS eval
+COPY apps/api/evals apps/api/evals
+COPY apps/api/tests/helpers/fakeLlm.ts apps/api/tests/helpers/fakeLlm.ts
+RUN install -d -o node -g node -m 0700 /app/data/evals
+USER node
+ENTRYPOINT ["pnpm", "--filter", "api", "eval"]
+
+FROM ${NODE_IMAGE}
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 ATTACHMENTS_DIR=/app/data/attachments
+WORKDIR /app
+COPY --from=build --chown=node:node /runtime/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/apps/api/package.json ./package.json
+COPY --from=build --chown=node:node /app/apps/api/dist/runtime ./src
+COPY --from=build --chown=node:node /app/apps/api/migrations ./migrations
+RUN mkdir -p data/attachments && chown -R node:node data
+USER node
+CMD ["node", "src/main.js"]

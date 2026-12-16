@@ -1,0 +1,9 @@
+{
+  "name": "判断把电机驱动移植交给孙越的风险",
+  "askerFixtureKey": "fixture-qa-zhou",
+  "question": "如果把电机驱动移植交给孙越，会有什么问题？",
+  "expect": {
+    "kind": "answer",
+    "mustCiteTypes": ["work_item", "knowledge", "risks"]
+  }
+}

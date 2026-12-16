@@ -1,0 +1,31 @@
+{
+  "id": "equipment-failure",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000013",
+    "date": "@today"
+  },
+  "expect": {},
+  "output": {
+    "candidates": [
+      {
+        "kind": "issue",
+        "title": "试验台电源故障中断耐久测试",
+        "facts": [
+          {
+            "text": "试验台电源模块故障，测试中断，备件尚未到。",
+            "citations": ["r3"]
+          }
+        ],
+        "impact": "样机耐久测试当前无法继续。",
+        "affectedIds": ["r2"],
+        "suggestedLevel": "L2",
+        "levelReason": "故障已经影响正在进行的测试任务。",
+        "suggestedResponse": "请设备负责人确认备件到货时间和可替代试验台。",
+        "unknowns": "修复时间和替代试验台可用性未知。",
+        "targetIds": ["r2"]
+      }
+    ]
+  }
+}

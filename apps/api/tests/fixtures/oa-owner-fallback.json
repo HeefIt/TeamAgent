@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "u-a",
+      "name": "虚构祖先负责人",
+      "color": "#ffffff",
+      "createdAt": "2026-04-01T08:00:00+08:00"
+    },
+    {
+      "id": "u-left",
+      "name": "虚构原负责人",
+      "color": "#dddddd",
+      "createdAt": "2026-04-01T08:00:00+08:00",
+      "deletedAt": "2026-05-01T00:00:00Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "root",
+      "title": "虚构根任务",
+      "ownerId": "u-a",
+      "parentId": null,
+      "description": "",
+      "level": 1,
+      "order": 1,
+      "status": "active"
+    },
+    {
+      "id": "middle",
+      "title": "虚构中间任务",
+      "parentId": "root",
+      "ownerId": "u-left",
+      "description": "",
+      "level": 2,
+      "order": 1,
+      "status": "active"
+    },
+    {
+      "id": "leaf",
+      "title": "虚构待改派任务",
+      "parentId": "middle",
+      "ownerId": "u-left",
+      "description": "",
+      "level": 3,
+      "order": 1,
+      "status": "active"
+    },
+    {
+      "id": "missing-owner",
+      "title": "虚构继承任务",
+      "parentId": "middle",
+      "description": "",
+      "level": 3,
+      "order": 2,
+      "status": "active"
+    }
+  ],
+  "dailyReports": [
+    {
+      "id": "linked",
+      "ownerId": "u-left",
+      "taskId": "leaf",
+      "date": "2026-05-01",
+      "weekId": "2026-W18",
+      "detail": "虚构原作者记录",
+      "hours": 1,
+      "createdAt": "2026-05-01T01:00:00Z",
+      "updatedAt": "2026-05-01T01:00:00Z",
+      "createdById": "u-left",
+      "updatedById": "u-left",
+      "notes": "虚构关联问题",
+      "comments": [
+        {
+          "id": "historical-comment",
+          "authorId": "u-left",
+          "text": "虚构原作者留言",
+          "createdAt": "2026-05-01T02:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "historical-task",
+      "ownerId": "u-left",
+      "taskId": "middle",
+      "date": "2026-05-01",
+      "weekId": "2026-W18",
+      "detail": "虚构历史工作项上的未关闭问题",
+      "hours": 1,
+      "createdAt": "2026-05-01T01:00:00Z",
+      "updatedAt": "2026-05-01T01:00:00Z",
+      "createdById": "u-left",
+      "updatedById": "u-left",
+      "notes": "虚构需要向上查找的问题"
+    },
+    {
+      "id": "unlinked",
+      "ownerId": "u-left",
+      "taskId": null,
+      "date": "2026-05-01",
+      "weekId": "2026-W18",
+      "detail": "虚构无关联记录",
+      "hours": 1,
+      "createdAt": "2026-05-01T01:00:00Z",
+      "updatedAt": "2026-05-01T01:00:00Z",
+      "createdById": "u-left",
+      "updatedById": "u-left",
+      "notes": "虚构无关联问题"
+    },
+    {
+      "id": "missing-task",
+      "ownerId": "u-left",
+      "taskId": "not-exported",
+      "date": "2026-05-01",
+      "weekId": "2026-W18",
+      "detail": "虚构关联丢失记录",
+      "hours": 1,
+      "createdAt": "2026-05-01T01:00:00Z",
+      "updatedAt": "2026-05-01T01:00:00Z",
+      "createdById": "u-left",
+      "updatedById": "u-left",
+      "notes": "虚构关联丢失问题"
+    }
+  ],
+  "weeklyPlans": [],
+  "memos": [],
+  "events": [],
+  "dayThreads": [],
+  "aiReminders": [],
+  "auditLog": []
+}

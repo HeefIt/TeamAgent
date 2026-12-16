@@ -1,0 +1,6 @@
+{
+  "name": "团队结构化汇总",
+  "askerFixtureKey": "fixture-qa-manager",
+  "question": "请查 2026-11-16 的团队结构化汇总，列出其中的逾期任务及负责人。",
+  "expect": { "kind": "answer", "mustCiteTypes": ["summary"] }
+}

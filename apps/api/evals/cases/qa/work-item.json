@@ -1,0 +1,6 @@
+{
+  "name": "任务负责人和状态",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "虚构梧桐采样的任务负责人是谁？目前状态是什么？请以任务详情为准。",
+  "expect": { "kind": "answer", "mustCiteTypes": ["work_item"] }
+}

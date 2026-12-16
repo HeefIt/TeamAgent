@@ -1,0 +1,311 @@
+.settings-nav,
+.group-picker,
+.profile-heading,
+.member-links,
+.alert-filters,
+.asset-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.member-links a {
+  display: inline-block;
+  padding-block: 8px;
+}
+.settings-nav {
+  gap: 4px;
+  padding: 6px;
+  background: var(--surface);
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+.settings-nav a {
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 15px;
+  border-radius: 8px;
+}
+.settings-nav a[aria-current] {
+  color: var(--accent);
+}
+.group-picker label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin: 0;
+}
+.group-picker select {
+  width: min(21rem, 52vw);
+  min-width: 0;
+}
+.group-picker button {
+  background: transparent;
+  color: var(--accent);
+}
+.profile-heading {
+  margin-bottom: 20px;
+}
+.profile-heading :is(p, h2),
+.manage-spread h2,
+.page-heading h2 {
+  margin: 0;
+}
+.page-heading > a {
+  margin-left: auto;
+}
+.stack-list:not(:empty),
+.notice-list:not(:empty) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-block: 16px;
+}
+.stack-list > .card,
+.notice-list article {
+  background: transparent;
+  padding: 20px 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.manage-spread .card,
+.manage-team .card {
+  margin: 0;
+}
+.stack-list > .card + .card,
+.notice-list :where(article) + article {
+  border-top: 1px solid var(--line);
+}
+.notice-list article {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.notice-list button {
+  flex: none;
+  font-size: 14px;
+}
+.notifications :where(.page-heading) label {
+  margin: 0 0 0 auto;
+  font-size: 15px;
+}
+.notifications :where(.page-heading) button {
+  margin: 0;
+}
+.notice-list:not(:empty),
+.stack-list:not(:empty) {
+  padding: 0 24px;
+}
+.notice-list article p,
+.stack-list > .card > :is(h2, h3, p) {
+  margin: 0 0 4px;
+}
+.notice-list article p + p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.notice-list article[data-read="false"] p:first-child {
+  font-weight: 600;
+}
+.range-tabs a {
+  padding: 6px 16px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.notice-list article[data-read="true"] a {
+  color: var(--text);
+}
+.alert-filters,
+.asset-filters {
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.alert-filters > label,
+.asset-filters > label {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 9rem;
+}
+.alert-filters > label:last-of-type,
+.asset-filters > label:first-child {
+  flex: 2 1 15rem;
+}
+.alert-filters > button,
+.asset-filters > button {
+  min-height: 48px;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  margin-block: 16px;
+}
+.table-scroll table {
+  width: 100%;
+  min-width: 35rem;
+  border-collapse: collapse;
+  text-align: left;
+  background: var(--surface);
+}
+.table-scroll :is(td, th) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+:is(.table-scroll, .tree-scroll, .account-table-scroll) th {
+  background: var(--page);
+  font-size: 14px;
+}
+:is(.table-scroll, .tree-scroll, .account-table-scroll) tr:hover td {
+  background: var(--selected);
+}
+:is(.account-table-scroll, .table-scroll, .tree-scroll) {
+  overscroll-behavior-inline: contain;
+}
+.auth-layout .auth-card {
+  border-radius: 6px;
+  padding: 28px;
+}
+.auth-layout .auth-card h1 {
+  margin-top: 0;
+}
+.auth-layout form.auth-card > button[type="submit"] {
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .group-picker label {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .group-picker select {
+    width: 100%;
+  }
+  .settings-nav a {
+    padding: 10px 8px;
+  }
+  .notice-list:not(:empty),
+  .stack-list:not(:empty) {
+    padding: 0 16px;
+  }
+  .notice-list article {
+    gap: 8px;
+  }
+  .profile-heading {
+    gap: 4px 12px;
+  }
+  .notifications :where(.page-heading) label {
+    margin-left: 0;
+  }
+  .notifications .page-heading h1 {
+    width: 100%;
+  }
+  .notifications :where(.page-heading) button {
+    margin-left: auto;
+  }
+  .manage-spread > :where(div) > .card,
+  .stack-list > .card,
+  .notice-list article {
+    padding-block: 16px;
+  }
+}
+
+.manage-spread,
+.manage-team {
+  display: grid;
+  gap: var(--gap);
+  align-items: start;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  margin-block: var(--gap);
+}
+.manage-spread > div {
+  display: grid;
+  gap: var(--gap);
+}
+.manage-team {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.manage-team > section:first-child {
+  grid-row: span 3;
+  grid-column: span 2;
+}
+:is(.manage-team, .manage-spread) ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+:is(.manage-team, .manage-spread) ul:empty:before {
+  content: "暂无内容";
+  color: var(--muted);
+  font-size: 12px;
+}
+.manage-team .member-links li,
+.manage-spread .member-links li {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+:is(.manage-team, .manage-spread) ul:not(.member-links) > li + li {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+:is(.manage-team, .manage-spread) .data-frame table {
+  min-width: 430px;
+}
+:is(.manage-team, .manage-spread) .actions {
+  margin-top: 12px;
+}
+.range-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.range-tabs a[aria-current] {
+  background: var(--primary);
+  color: var(--on-accent);
+}
+@media (max-width: 960px) {
+  .manage-spread,
+  .manage-team {
+    display: block;
+  }
+  .manage-spread .card,
+  .manage-team .card {
+    margin-bottom: 16px;
+  }
+}
+
+.manage-team .member-links,
+.manage-spread .member-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 4px 12px;
+  max-height: 242px;
+  overflow: auto;
+}
+.manage-team .data-frame,
+.manage-spread .data-frame {
+  max-height: 440px;
+}
+.manage-team .data-frame th,
+.manage-spread .data-frame th {
+  position: sticky;
+  top: 0;
+}
+.manage-team > section:nth-child(n + 2) {
+  grid-column: 3;
+}
+@media (max-width: 960px) {
+  .manage-team > section:nth-child(n + 2) {
+    grid-column: auto;
+  }
+}

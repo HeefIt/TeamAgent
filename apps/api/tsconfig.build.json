@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "singleThreaded": true,
+    "rootDir": "src",
+    "outDir": "dist/runtime",
+    "tsBuildInfoFile": "dist/runtime/tsconfig.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "references": [{ "path": "../../packages/shared" }]
+}

@@ -1,0 +1,91 @@
+.pick-field {
+  display: flex;
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+  align-items: center;
+  background: var(--surface);
+  padding-right: 6px;
+}
+.pick-field:has([aria-expanded="true"]) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--selected);
+}
+.pick-field button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-align: left;
+  flex: 1;
+  color: var(--text);
+  min-width: 0;
+}
+.pick-field button:first-child:after {
+  content: "";
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  width: 6px;
+  height: 6px;
+  flex: none;
+  margin: 0 6px 4px auto;
+}
+.pick-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px var(--shadow);
+  background: var(--surface);
+  color: var(--text);
+}
+.pick-panel:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pick-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pick-list strong,
+.pick-panel small {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+  display: block;
+}
+.pick-list strong {
+  padding: 6px 8px;
+  background: var(--page);
+}
+.pick-list button {
+  position: relative;
+  padding: 8px 32px 8px 10px;
+  display: block;
+  text-align: left;
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+}
+.pick-list button:is(:hover, [data-current="true"], [aria-selected="true"]) {
+  background: var(--selected);
+  color: var(--accent);
+}
+.pick-list [aria-selected="true"]:after {
+  content: "✓";
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+.pick-panel > small {
+  border-top: 1px solid var(--line);
+  padding: 6px 4px 0;
+}
+.pick-panel .actions button {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 2px 8px;
+}

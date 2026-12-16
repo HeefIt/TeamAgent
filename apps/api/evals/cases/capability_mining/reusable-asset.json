@@ -1,0 +1,24 @@
+{
+  "id": "reusable-asset",
+  "feature": "capability_mining",
+  "fixture": "../fixture.json",
+  "params": {
+    "scopeId": "13000000-0000-4000-8000-000000000011",
+    "since": null
+  },
+  "expect": {
+    "maxAssetCandidates": 1
+  },
+  "output": {
+    "candidates": [
+      {
+        "name": "样机校验脚本",
+        "category": "脚本",
+        "purpose": "批量检查模拟输入",
+        "scenarios": "下一种样机可直接复用输入校验",
+        "sourceWorkItemId": "r1",
+        "evidenceIds": ["r3"]
+      }
+    ]
+  }
+}

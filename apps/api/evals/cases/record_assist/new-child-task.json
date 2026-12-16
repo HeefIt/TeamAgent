@@ -1,0 +1,18 @@
+{
+  "id": "new-child-task",
+  "feature": "record_assist",
+  "fixture": "../record-assist-fixture.json",
+  "params": {
+    "recordId": "16000000-0000-4000-8000-000000000032",
+    "recordVersion": 1,
+    "initiatorId": "16000000-0000-4000-8000-000000000001"
+  },
+  "expect": {},
+  "output": {
+    "newTask": {
+      "title": "断电恢复测试",
+      "parent": "r3",
+      "reason": "日报列出了台架联调需要补做的断电恢复测试，尚无对应任务。"
+    }
+  }
+}

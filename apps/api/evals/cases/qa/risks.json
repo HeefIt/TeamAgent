@@ -1,0 +1,6 @@
+{
+  "name": "未关闭的阻塞",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "梧桐测量项目当前有哪些未关闭的阻塞，处理人是谁？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["risks"] }
+}

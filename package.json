@@ -1,0 +1,14 @@
+{
+  "name": "teamhub",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "check": "tsc -b && biome check .",
+    "test": "pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  }
+}

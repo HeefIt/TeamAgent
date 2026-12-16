@@ -1,0 +1,6 @@
+{
+  "name": "基线版本历史",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "梧桐测量项目有哪些基线版本？最初一版是哪天生效的？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["baseline"] }
+}

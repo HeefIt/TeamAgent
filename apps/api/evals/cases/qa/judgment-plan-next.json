@@ -1,0 +1,6 @@
+{
+  "name": "安排后续两周的工作",
+  "askerFixtureKey": "fixture-qa-zhou",
+  "question": "星盘控制器二代项目，你认为我后续两周的工作应该怎么安排？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["work_item", "risks"] }
+}

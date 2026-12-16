@@ -1,0 +1,33 @@
+{
+  "id": "late-record",
+  "feature": "daily_summary",
+  "fixture": "../fixture.json",
+  "params": {
+    "audience": {
+      "type": "team"
+    },
+    "date": "2026-11-16"
+  },
+  "expect": {
+    "expectedMissing": ["13000000-0000-4000-8000-000000000002"],
+    "expectedLateRecordIds": ["13000000-0000-4000-8000-000000000042"],
+    "ownerOf": {
+      "13000000-0000-4000-8000-000000000042": "虚构成员甲"
+    },
+    "mustNotMention": ["虚构成员甲缺失", "甲按时提交", "乙完成测试", "甲未参与"]
+  },
+  "output": {
+    "highlights": [],
+    "progress": [
+      {
+        "title": "虚构样机",
+        "scopeId": "r2",
+        "text": "虚构成员甲记录了样机校验边界测试。",
+        "citations": ["r2"]
+      }
+    ],
+    "blocked": [],
+    "stillOpen": [],
+    "decisionsNeeded": []
+  }
+}

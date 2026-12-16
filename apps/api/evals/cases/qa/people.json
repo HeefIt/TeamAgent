@@ -1,0 +1,6 @@
+{
+  "name": "成员所属小组",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "成员林尺在哪个小组？请引用成员档案。",
+  "expect": { "kind": "answer", "mustCiteTypes": ["people"] }
+}

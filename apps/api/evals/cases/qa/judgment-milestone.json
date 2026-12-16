@@ -1,0 +1,6 @@
+{
+  "name": "判断里程碑能否按期并建议应对风险",
+  "askerFixtureKey": "fixture-qa-zhou",
+  "question": "原型联调这个里程碑能按 12 月 12 日完成吗？最大的风险是什么，我该怎么应对？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["delivery", "risks"] }
+}

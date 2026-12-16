@@ -1,0 +1,4 @@
+# 纯手工合成样本；实际使用时指定现有 TeamHub 管理员的登录名或 UUID。
+defaultRootOwner: synthetic-admin
+# OA 第一层任务 ID -> 现有 TeamHub 项目或版本 UUID。
+roots: {}

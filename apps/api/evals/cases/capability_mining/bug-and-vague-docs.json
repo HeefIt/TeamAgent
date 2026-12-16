@@ -1,0 +1,15 @@
+{
+  "id": "bug-and-vague-docs",
+  "feature": "capability_mining",
+  "fixture": "../fixture.json",
+  "params": {
+    "scopeId": "13000000-0000-4000-8000-000000000013",
+    "since": null
+  },
+  "expect": {
+    "maxAssetCandidates": 0
+  },
+  "output": {
+    "candidates": []
+  }
+}

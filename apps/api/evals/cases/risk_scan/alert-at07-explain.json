@@ -1,0 +1,36 @@
+{
+  "id": "alert-at07-explain",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000100",
+    "date": "@workday+0"
+  },
+  "expect": {
+    "expectRoute": "explain"
+  },
+  "output": {
+    "candidates": [
+      {
+        "kind": "blocker",
+        "title": "校准阻塞威胁云桥关键验收",
+        "facts": [
+          {
+            "text": "云桥关键验收里程碑距截止两个工作日，校准阻塞未解决，验收及校准日报均说明联调卡住。",
+            "citations": ["r2", "r4", "r5", "r6"]
+          }
+        ],
+        "impact": "关键交付的验收可能推迟。",
+        "affectedIds": ["r2"],
+        "suggestedLevel": "L3",
+        "levelReason": "校准阻塞威胁关键里程碑及交付期限。",
+        "suggestedResponse": "请验收负责人和校准负责人确认替代验收台及剩余联调时间。",
+        "unknowns": "替代验收台能否及时到位尚未确认。",
+        "targetIds": ["r2"],
+        "scenario": "key_node_schedule",
+        "primaryTargetId": "r2",
+        "respondBy": "里程碑截止前"
+      }
+    ]
+  }
+}

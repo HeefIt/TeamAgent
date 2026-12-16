@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: teamhub_owner
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: teamhub
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - teamhub_dev_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teamhub_owner -d teamhub"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  teamhub_dev_db:

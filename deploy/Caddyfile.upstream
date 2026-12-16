@@ -1,0 +1,12 @@
+{
+	admin off
+	auto_https off
+	default_bind unix//run/teamhub/caddy.sock|0660
+	servers {
+		trusted_proxies_unix
+		trusted_proxies_strict
+		client_ip_headers X-Forwarded-For
+	}
+}
+
+import Caddyfile

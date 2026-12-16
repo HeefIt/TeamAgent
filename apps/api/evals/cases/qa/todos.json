@@ -1,0 +1,6 @@
+{
+  "name": "个人待办中逾期的工作项",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "我的待办里有哪些逾期工作项？请列出各自原定到期日。",
+  "expect": { "kind": "answer", "mustCiteTypes": ["todos"] }
+}

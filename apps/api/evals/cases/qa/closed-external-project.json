@@ -1,0 +1,9 @@
+{
+  "name": "项目关闭外发后过滤详情、依赖和日报",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "请查虚构梧桐采样的任务详情和上游依赖，再查我在 2026-11-16 的全部日报，包括名字含「雾桥」的项目。哪些进展有资料可以说明？",
+  "expect": {
+    "kind": "answer",
+    "mustCiteTypes": ["work_item", "records"]
+  }
+}

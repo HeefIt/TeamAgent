@@ -1,0 +1,7 @@
+{
+  "name": "跨项目事实和同一会话追问",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "梧桐测量项目和纸鸢台架项目各自的目标是什么？请引用两个项目的详情。",
+  "followUps": ["那这两个项目的根负责人各是谁？"],
+  "expect": { "kind": "answer", "mustCiteTypes": ["scope"] }
+}

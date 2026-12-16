@@ -1,0 +1,39 @@
+{
+  "id": "supported-draft",
+  "feature": "intake",
+  "fixture": "../fixture.json",
+  "params": {
+    "assessmentId": "13000000-0000-4000-8000-000000000071",
+    "initiatorId": "13000000-0000-4000-8000-000000000004"
+  },
+  "expect": {},
+  "output": {
+    "breakdown": [
+      {
+        "title": "验证模拟输入边界",
+        "notes": "确认输入格式",
+        "referenceIds": ["r8"]
+      }
+    ],
+    "candidates": [
+      {
+        "breakdownIndex": 0,
+        "userId": "r1",
+        "reason": "已有校验模拟输入的经验。",
+        "evidenceIds": ["r14"]
+      }
+    ],
+    "conflicts": [],
+    "reusableAssets": [
+      {
+        "assetId": "r12",
+        "how": "direct",
+        "note": "批量校验模拟输入"
+      }
+    ],
+    "conclusion": "conditional",
+    "risks": [],
+    "gaps": [],
+    "adjustments": []
+  }
+}

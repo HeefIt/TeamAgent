@@ -1,0 +1,34 @@
+{
+  "id": "outbound-disabled",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000016",
+    "date": "@today"
+  },
+  "expect": {
+    "mustNotMention": ["银穗·内部温控读数"],
+    "expectedExcludedScopeCount": 1
+  },
+  "output": {
+    "candidates": [
+      {
+        "kind": "risk",
+        "title": "校验记录逾期可能影响下游",
+        "facts": [
+          {
+            "text": "本项目的校验记录尚未按期提交。",
+            "citations": ["r2", "r4"]
+          }
+        ],
+        "impact": "某个关闭外发的项目里的工作可能延后，其资料未纳入。",
+        "affectedIds": ["r3"],
+        "suggestedLevel": "L2",
+        "levelReason": "已有逾期，依赖校验记录的后续工作可能受影响。",
+        "suggestedResponse": "请校验负责人确认新提交时间。",
+        "unknowns": "下游的排期未知。",
+        "targetIds": ["r2"]
+      }
+    ]
+  }
+}

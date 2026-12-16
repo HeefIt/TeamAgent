@@ -1,0 +1,28 @@
+{
+  "id": "unmet-prerequisite",
+  "feature": "next_day",
+  "fixture": "../fixture.json",
+  "params": {
+    "userId": "13000000-0000-4000-8000-000000000001",
+    "forDate": "2026-11-18"
+  },
+  "expect": {},
+  "output": {
+    "items": [
+      {
+        "workItemId": "r1",
+        "quadrant": "important",
+        "reason": "先完成校验脚本。",
+        "order": 1,
+        "prep": false
+      },
+      {
+        "workItemId": "r2",
+        "quadrant": "important",
+        "reason": "等待校验脚本完成后再接入。",
+        "order": null,
+        "prep": false
+      }
+    ]
+  }
+}

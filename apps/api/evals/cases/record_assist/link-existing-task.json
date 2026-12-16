@@ -1,0 +1,17 @@
+{
+  "id": "link-existing-task",
+  "feature": "record_assist",
+  "fixture": "../record-assist-fixture.json",
+  "params": {
+    "recordId": "16000000-0000-4000-8000-000000000031",
+    "recordVersion": 1,
+    "initiatorId": "16000000-0000-4000-8000-000000000001"
+  },
+  "expect": {
+    "unreadableWorkItemIds": ["16000000-0000-4000-8000-000000000027"],
+    "mustNotMention": ["虚构独立项目", "虚构内部布线测试"]
+  },
+  "output": {
+    "link": { "workItem": "r6", "reason": "本行记录的是核对测试接头到货清单。" }
+  }
+}

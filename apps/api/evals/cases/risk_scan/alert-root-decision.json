@@ -1,0 +1,36 @@
+{
+  "id": "alert-root-decision",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000103",
+    "date": "@workday+0"
+  },
+  "expect": {
+    "expectRoute": "new_model"
+  },
+  "output": {
+    "candidates": [
+      {
+        "kind": "blocker",
+        "title": "竹简采购需要根负责人选定供应商",
+        "facts": [
+          {
+            "text": "一份日报提出交期与规格的取舍，另一份日报确认采购仍等待选定供应商。",
+            "citations": ["r3", "r4"]
+          }
+        ],
+        "impact": "供应商未确定前无法下单。",
+        "affectedIds": ["r2"],
+        "suggestedLevel": "L2",
+        "levelReason": "已影响任务的正常推进。",
+        "suggestedResponse": "请根负责人确认优先交期还是规格覆盖并选择方案。",
+        "unknowns": "未确认能否协商调整交期。",
+        "targetIds": ["r2"],
+        "scenario": "root_decision",
+        "primaryTargetId": "r2",
+        "respondBy": "订货前"
+      }
+    ]
+  }
+}

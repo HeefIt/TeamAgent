@@ -1,0 +1,36 @@
+{
+  "id": "alert-single-record",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000101",
+    "date": "@workday+0"
+  },
+  "expect": {
+    "expectRoute": "candidate"
+  },
+  "output": {
+    "candidates": [
+      {
+        "kind": "issue",
+        "title": "杉针测试台电源模块故障",
+        "facts": [
+          {
+            "text": "一份日报称测试台电源模块故障，样机耐久测试中断。",
+            "citations": ["r3"]
+          }
+        ],
+        "impact": "耐久测试暂时无法继续。",
+        "affectedIds": ["r2"],
+        "suggestedLevel": "L2",
+        "levelReason": "已影响任务的正常推进。",
+        "suggestedResponse": "请测试负责人核实故障和可用备件。",
+        "unknowns": "尚无第二份日报或维修确认。",
+        "targetIds": ["r2"],
+        "scenario": "resource_unavailable",
+        "primaryTargetId": "r2",
+        "respondBy": "恢复工作前"
+      }
+    ]
+  }
+}

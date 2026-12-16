@@ -1,0 +1,6 @@
+{
+  "name": "里程碑关闭条件",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "虚构梧桐台架验收这个里程碑现在能申请关闭吗？请查关闭状态和判断依据。",
+  "expect": { "kind": "answer", "mustCiteTypes": ["delivery"] }
+}

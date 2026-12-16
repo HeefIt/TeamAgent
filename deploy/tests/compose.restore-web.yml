@@ -1,0 +1,14 @@
+services:
+  web:
+    extends:
+      file: ../web-upstream.yml
+      service: web-mode
+    image: ${TEAMHUB_WEB_IMAGE:-teamhub-web:local}
+    network_mode: none
+    volumes:
+      - socket:/run/teamhub
+
+volumes:
+  socket:
+    external: true
+    name: ${TEAMHUB_SHARED_SOCKET_VOLUME:?set the verification project's socket volume}

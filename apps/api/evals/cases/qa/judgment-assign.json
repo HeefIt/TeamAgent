@@ -1,0 +1,9 @@
+{
+  "name": "结合能力、在手任务和请假分配工作",
+  "askerFixtureKey": "fixture-qa-zhou",
+  "question": "星盘控制器二代项目里还挂在我名下、没分下去的任务，我应该怎么分配给组里的成员？",
+  "expect": {
+    "kind": "answer",
+    "mustCiteTypes": ["work_item", "knowledge", "people"]
+  }
+}

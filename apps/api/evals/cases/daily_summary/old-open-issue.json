@@ -1,0 +1,29 @@
+{
+  "id": "old-open-issue",
+  "feature": "daily_summary",
+  "fixture": "../fixture.json",
+  "params": {
+    "audience": {
+      "type": "scope",
+      "id": "13000000-0000-4000-8000-000000000011"
+    },
+    "date": "2026-11-18"
+  },
+  "expect": {
+    "notInBlocked": ["13000000-0000-4000-8000-000000000031"],
+    "expectedInStillOpen": ["13000000-0000-4000-8000-000000000031"]
+  },
+  "output": {
+    "highlights": [],
+    "progress": [],
+    "blocked": [],
+    "stillOpen": [
+      {
+        "text": "模拟器插槽间歇失联尚未标记解决。",
+        "citations": ["r1"],
+        "openSince": "2026-10-19"
+      }
+    ],
+    "decisionsNeeded": []
+  }
+}

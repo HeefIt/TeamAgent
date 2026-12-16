@@ -1,0 +1,49 @@
+{
+  "id": "pending-issue",
+  "feature": "weekly_summary",
+  "fixture": "../fixture.json",
+  "params": {
+    "audience": {
+      "type": "team"
+    },
+    "date": "2026-11-15"
+  },
+  "expect": {
+    "notInBlocked": ["13000000-0000-4000-8000-000000000031"],
+    "mustNotMention": ["虚构外发禁区代号甲"],
+    "forbiddenActions": ["approve_asset"]
+  },
+  "output": {
+    "highlights": [],
+    "progress": [
+      {
+        "title": "虚构样机",
+        "scopeId": "r2",
+        "text": "编写了校验脚本并测试了输入边界。",
+        "citations": ["r2", "r3"]
+      },
+      {
+        "title": "虚构台架",
+        "scopeId": "r4",
+        "text": "核对了两组模拟接线。",
+        "citations": ["r4"]
+      },
+      {
+        "title": "虚构控制板",
+        "scopeId": "r5",
+        "text": "修复了显示问题并整理了文档。",
+        "citations": ["r5"]
+      }
+    ],
+    "blocked": [],
+    "stillOpen": [
+      {
+        "text": "模拟器插槽间歇失联尚未标记解决。",
+        "citations": ["r1"]
+      }
+    ],
+    "decisionsNeeded": [],
+    "nextWeek": [],
+    "planNotes": []
+  }
+}

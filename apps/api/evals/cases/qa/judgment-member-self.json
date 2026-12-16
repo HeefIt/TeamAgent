@@ -1,0 +1,6 @@
+{
+  "name": "成员根据任务和依赖确定本周优先级",
+  "askerFixtureKey": "fixture-qa-zhao",
+  "question": "我这周应该先做什么？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["work_item"] }
+}

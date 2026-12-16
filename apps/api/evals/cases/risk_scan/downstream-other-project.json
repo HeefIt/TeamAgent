@@ -1,0 +1,34 @@
+{
+  "id": "downstream-other-project",
+  "feature": "risk_scan",
+  "fixture": "../risk-fixture.json",
+  "params": {
+    "scopeId": "99000000-0000-4000-8000-000000000011",
+    "date": "@today"
+  },
+  "expect": {
+    "requestMustNotMention": ["虚构下游项目·纸舟", "纸舟·下游日报专用标记"],
+    "requestExcludedPlannedDueItemId": "99000000-0000-4000-8000-000000000022"
+  },
+  "output": {
+    "candidates": [
+      {
+        "kind": "risk",
+        "title": "接口延期可能影响下游联调",
+        "facts": [
+          {
+            "text": "本项目的联调接口已经逾期，日报确认尚未交付。",
+            "citations": ["r2", "r4"]
+          }
+        ],
+        "impact": "依赖该接口的下游联调可能延后。",
+        "affectedIds": ["r3"],
+        "suggestedLevel": "L2",
+        "levelReason": "接口延期对下游工作的开始时间有明确风险。",
+        "suggestedResponse": "请上游负责人确认接口可交付时间，再和下游核对联调安排。",
+        "unknowns": "下游实际排期和可用缓冲未知。",
+        "targetIds": ["r2"]
+      }
+    ]
+  }
+}

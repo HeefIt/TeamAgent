@@ -1,0 +1,6 @@
+{
+  "name": "判断成员跨项目工作安排",
+  "askerFixtureKey": "fixture-qa-fang",
+  "question": "赵川同时在两个项目上，他的工作安排合理吗？需要调整吗？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["workload"] }
+}

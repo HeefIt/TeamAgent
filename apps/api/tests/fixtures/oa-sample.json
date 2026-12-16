@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "u-a",
+      "name": "虚构甲",
+      "createdAt": "2026-05-01T08:00:00+08:00",
+      "isAdmin": true,
+      "visiblePeerIds": ["u-b"],
+      "role": "虚构岗位",
+      "reportSeen": true,
+      "reportSeenAt": null,
+      "canRegister": true,
+      "color": "#ffffff"
+    },
+    {
+      "id": "u-b",
+      "name": "虚构甲",
+      "color": "#eeeeee",
+      "createdAt": "2026-05-01T08:00:00+08:00"
+    },
+    {
+      "id": "u-left",
+      "name": "虚构离职成员",
+      "color": "#dddddd",
+      "createdAt": "2026-05-01T08:00:00+08:00",
+      "deletedAt": "2026-05-08T10:00:00+08:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-root",
+      "title": "虚构根任务",
+      "parentId": null,
+      "description": "手工合成的三层树",
+      "status": "active",
+      "order": 1,
+      "level": 1,
+      "createdById": "u-a",
+      "createdAt": "2026-05-01T08:00:00+08:00"
+    },
+    {
+      "id": "task-middle",
+      "title": "虚构二层任务",
+      "parentId": "task-root",
+      "ownerId": "u-a",
+      "description": "",
+      "level": 2,
+      "order": 1,
+      "status": "active"
+    },
+    {
+      "id": "task-leaf",
+      "title": "虚构三层任务",
+      "parentId": "task-middle",
+      "description": "",
+      "level": 3,
+      "order": 1,
+      "status": "active"
+    },
+    {
+      "id": "task-left",
+      "title": "虚构离职成员遗留任务",
+      "parentId": "task-root",
+      "ownerId": "u-left",
+      "description": "",
+      "level": 2,
+      "order": 2,
+      "status": "active"
+    },
+    {
+      "id": "task-left-child",
+      "title": "虚构继承离职负责人的子任务",
+      "parentId": "task-left",
+      "description": "",
+      "level": 3,
+      "order": 1,
+      "status": "active"
+    }
+  ],
+  "dailyReports": [
+    {
+      "id": "rep-z",
+      "ownerId": "u-a",
+      "taskId": "task-leaf",
+      "date": "2026-05-09",
+      "weekId": "2026-W19",
+      "detail": "合成记录一",
+      "hours": 0.5,
+      "createdAt": "2026-05-09T00:59:02.630Z",
+      "updatedAt": "2026-05-09T00:59:02.630Z",
+      "createdById": "u-b",
+      "updatedById": "u-a",
+      "notes": "合成已解决问题",
+      "resolved": true,
+      "solution": "合成解决办法",
+      "resolvedById": "u-b",
+      "resolvedAt": "2026-05-10T08:00:00+08:00",
+      "comments": [
+        {
+          "id": "comment-resolved",
+          "authorId": "u-b",
+          "text": "仅给日报的反馈",
+          "createdAt": "2026-05-10T09:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "rep-offset",
+      "ownerId": "u-a",
+      "taskId": "task-leaf",
+      "date": "2026-05-09",
+      "weekId": "2026-W19",
+      "detail": "同人同日同任务第二条",
+      "hours": 25.5,
+      "createdAt": "2026-05-11T08:30:00+08:00",
+      "updatedAt": "2026-05-11T08:30:00+08:00",
+      "createdById": "u-a",
+      "updatedById": "u-a",
+      "notes": "合成未解决问题",
+      "comments": [
+        {
+          "id": "comment-open",
+          "authorId": "u-b",
+          "text": "仍然只给记录",
+          "createdAt": "2026-05-11T09:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "rep-orphan",
+      "ownerId": "u-b",
+      "taskId": "task-missing",
+      "date": "2026-05-10",
+      "weekId": "2026-W19",
+      "detail": "合成游离记录",
+      "hours": 1,
+      "createdAt": "2026-05-10T10:00:00Z",
+      "updatedAt": "2026-05-10T10:00:00Z",
+      "createdById": "u-b",
+      "updatedById": "u-b",
+      "notes": "游离问题"
+    },
+    {
+      "id": "rep-plain",
+      "ownerId": "u-left",
+      "taskId": "task-left",
+      "date": "2026-05-07",
+      "weekId": "2026-W19",
+      "detail": "",
+      "hours": 0,
+      "notes": "",
+      "createdAt": "2026-05-07T10:00:00Z",
+      "updatedAt": "2026-05-07T10:00:00Z",
+      "createdById": "u-left",
+      "updatedById": "u-left",
+      "comments": [
+        {
+          "id": "comment-plain",
+          "authorId": "u-a",
+          "text": "没有问题的日报反馈",
+          "createdAt": "2026-05-07T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "rep-left-open",
+      "ownerId": "u-left",
+      "taskId": "task-left",
+      "date": "2026-05-07",
+      "weekId": "2026-W19",
+      "detail": "虚构离职成员遗留记录",
+      "hours": 1,
+      "createdAt": "2026-05-07T10:00:00Z",
+      "updatedAt": "2026-05-07T10:00:00Z",
+      "createdById": "u-left",
+      "updatedById": "u-left",
+      "notes": "虚构离职成员未解决问题"
+    },
+    {
+      "id": "rep-left-closed",
+      "ownerId": "u-left",
+      "taskId": "task-left",
+      "date": "2026-05-07",
+      "weekId": "2026-W19",
+      "detail": "虚构离职成员已解决记录",
+      "hours": 1,
+      "createdAt": "2026-05-07T10:00:00Z",
+      "updatedAt": "2026-05-07T10:00:00Z",
+      "createdById": "u-left",
+      "updatedById": "u-left",
+      "notes": "虚构已解决历史问题",
+      "resolved": true,
+      "resolvedById": "u-left",
+      "resolvedAt": "2026-05-07T11:00:00Z"
+    },
+    {
+      "id": "rep-missing-user",
+      "ownerId": "u-missing",
+      "taskId": "task-leaf",
+      "date": "2026-05-12",
+      "weekId": "2026-W20",
+      "detail": "虚构缺失用户的历史记录",
+      "hours": 1,
+      "createdAt": "2026-05-12T08:00:00+08:00",
+      "updatedAt": "2026-05-12T08:00:00+08:00",
+      "createdById": "u-missing",
+      "updatedById": "u-a",
+      "notes": "虚构缺失用户留下的未解决问题"
+    }
+  ],
+  "weeklyPlans": [
+    {
+      "id": "plan-sunday",
+      "ownerId": "u-a",
+      "taskId": "task-leaf",
+      "weekId": "2026-W44",
+      "detail": "合成周日计划",
+      "createdAt": "2026-10-31T16:30:00Z",
+      "updatedAt": "2026-11-01T10:00:00+08:00",
+      "createdById": "u-a",
+      "updatedById": "u-b",
+      "completed": true,
+      "approved": true,
+      "comment": "合成确认意见",
+      "approvedById": "u-b",
+      "approvedAt": "2026-11-01T10:00:00+08:00"
+    },
+    {
+      "id": "plan-orphan",
+      "ownerId": "u-b",
+      "taskId": "task-missing",
+      "weekId": "2026-W44",
+      "detail": "",
+      "completed": false,
+      "createdAt": "2026-10-30T08:00:00Z",
+      "updatedAt": "2026-10-30T08:00:00Z",
+      "createdById": "u-b",
+      "updatedById": "u-b"
+    }
+  ],
+  "memos": [
+    {
+      "id": "memo-long",
+      "createdById": "u-a",
+      "updatedById": "u-a",
+      "createdAt": "2026-05-11T08:00:00Z",
+      "updatedAt": "2026-05-11T08:00:00Z",
+      "scope": "longTerm",
+      "text": "合成长期备忘",
+      "color": "#fff3cd",
+      "mentionAll": false,
+      "mentionUserIds": ["u-a", "u-b"],
+      "dismissedMentionByIds": ["u-a"],
+      "mentionDoneByIds": ["u-b"],
+      "comments": [
+        {
+          "id": "comment-memo",
+          "authorId": "u-b",
+          "text": "合成备忘留言",
+          "createdAt": "2026-05-11T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "memo-week",
+      "createdById": "u-b",
+      "updatedById": "u-b",
+      "createdAt": "2026-11-01T08:00:00+08:00",
+      "updatedAt": "2026-11-01T08:00:00+08:00",
+      "scope": "weekly",
+      "weekId": "2026-W44",
+      "text": "合成周备忘",
+      "priority": "high",
+      "completed": true,
+      "completedById": "u-b",
+      "completedAt": "2026-11-01T08:00:00+08:00"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-week",
+      "createdById": "u-a",
+      "updatedById": "u-a",
+      "createdAt": "2026-11-01T08:00:00+08:00",
+      "updatedAt": "2026-11-01T08:00:00+08:00",
+      "title": "合成每周例会",
+      "startDate": "2026-11-01",
+      "location": "虚构会议室",
+      "recurrence": "weekly",
+      "meetingLink": "https://example.invalid/meeting",
+      "notes": "纯合成说明",
+      "participantIds": ["u-a", "u-b", "u-left"],
+      "doneMentionDatesByUser": { "u-a": ["2026-11-01"] },
+      "dismissedMentionDatesByUser": { "u-b": ["2026-11-08"] },
+      "dismissedByIds": ["u-b"]
+    }
+  ],
+  "dayThreads": [
+    {
+      "id": "day-a",
+      "ownerId": "u-a",
+      "date": "2026-05-09",
+      "weekId": "2026-W19",
+      "createdById": "u-a",
+      "updatedById": "u-b",
+      "createdAt": "2026-05-09T08:00:00+08:00",
+      "updatedAt": "2026-05-11T12:00:00+08:00",
+      "ownerSeenAt": "2026-05-11T12:00:00+08:00",
+      "comments": [
+        {
+          "id": "comment-day",
+          "authorId": "u-b",
+          "text": "合成整日讨论",
+          "createdAt": "2026-05-11T10:00:00+08:00"
+        }
+      ],
+      "reactions": { "👍": ["u-a", "u-b"], "❤️": ["u-b"] }
+    }
+  ],
+  "aiReminders": [
+    {
+      "id": "ai-synthetic",
+      "date": "2026-05-09",
+      "weekId": "2026-W19",
+      "ownerId": "u-a",
+      "severity": "info",
+      "summary": "不得导入的虚构 AI 提醒",
+      "actions": [],
+      "createdAt": "2026-05-09T08:00:00+08:00"
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "audit-synthetic",
+      "entityType": "dailyReport",
+      "entityId": "rep-z",
+      "actorId": "u-a",
+      "action": "虚构旧系统审计",
+      "createdAt": "2026-05-09T08:00:00+08:00"
+    }
+  ]
+}

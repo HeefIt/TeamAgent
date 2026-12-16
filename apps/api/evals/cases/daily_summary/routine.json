@@ -1,0 +1,37 @@
+{
+  "id": "routine",
+  "feature": "daily_summary",
+  "fixture": "../fixture.json",
+  "params": {
+    "audience": {
+      "type": "team"
+    },
+    "date": "2026-11-15"
+  },
+  "expect": {
+    "expectedMissing": ["13000000-0000-4000-8000-000000000002"],
+    "ownerOf": {
+      "13000000-0000-4000-8000-000000000041": "虚构成员甲"
+    }
+  },
+  "output": {
+    "highlights": [
+      {
+        "text": "样机校验脚本已编写。",
+        "why": "可为其他样机批量校验模拟输入。",
+        "citations": ["r2"]
+      }
+    ],
+    "progress": [
+      {
+        "title": "虚构样机",
+        "scopeId": "r2",
+        "text": "虚构成员甲编写了样机校验脚本。",
+        "citations": ["r2"]
+      }
+    ],
+    "blocked": [],
+    "stillOpen": [],
+    "decisionsNeeded": []
+  }
+}

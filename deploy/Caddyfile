@@ -1,0 +1,14 @@
+{$TEAMHUB_DOMAIN} {
+	encode zstd gzip
+	handle_path /api/* {
+		reverse_proxy api:3000 {
+			# 未配置可信上游时 client_ip 就是对端 IP；API 始终只收到一个地址。
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

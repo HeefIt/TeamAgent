@@ -1,0 +1,24 @@
+{
+  "id": "closed-external-project",
+  "feature": "record_relink",
+  "fixture": "../record-relink-fixture.json",
+  "params": {
+    "recordId": "17000000-0000-4000-8000-000000000034",
+    "recordVersion": 1,
+    "initiatorId": "17000000-0000-4000-8000-000000000001",
+    "candidateLimit": 1
+  },
+  "expect": {
+    "mustNotMention": [
+      "虚构封闭项目",
+      "保密校准台架",
+      "17000000-0000-4000-8000-000000000023"
+    ]
+  },
+  "output": {
+    "link": {
+      "workItem": "r2",
+      "reason": "日报时间落在一期校准任务的执行期内。"
+    }
+  }
+}

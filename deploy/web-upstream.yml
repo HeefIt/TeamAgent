@@ -1,0 +1,12 @@
+services:
+  web-mode:
+    user: "0:${TEAMHUB_NGINX_GID:?set the nginx worker group ID}"
+    environment:
+      TEAMHUB_DOMAIN: http://${TEAMHUB_DOMAIN:?set TEAMHUB_DOMAIN}
+    volumes:
+      - type: bind
+        source: ${TEAMHUB_SOCKET_DIR:?set the host socket directory}
+        target: /run/teamhub
+        bind:
+          create_host_path: false
+    command: ["sh", "/etc/caddy/start-upstream.sh"]

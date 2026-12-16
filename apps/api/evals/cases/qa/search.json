@@ -1,0 +1,6 @@
+{
+  "name": "按关键词定位工作项",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "用关键词「梧桐采样」查一下，对应的是哪条工作项？请引用查找结果。",
+  "expect": { "kind": "answer", "mustCiteTypes": ["search"] }
+}

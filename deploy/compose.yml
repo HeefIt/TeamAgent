@@ -1,0 +1,166 @@
+x-api: &api
+  image: ${TEAMHUB_API_IMAGE:-teamhub-api:local}
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile.api
+  init: true
+  restart: unless-stopped
+  environment: &api-env
+    DATABASE_URL: postgres://teamhub_app:${TEAMHUB_APP_PASSWORD:?set TEAMHUB_APP_PASSWORD}@db:5432/teamhub
+    COOKIE_SECURE: "true"
+    TRUSTED_PROXY_CIDRS: ${CADDY_PROXY_IP:-172.30.22.2}/32
+    ATTACHMENTS_DIR: /app/data/attachments
+  volumes:
+    - attachments:/app/data/attachments
+  networks:
+    - backend
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: teamhub_owner
+      POSTGRES_PASSWORD: ${TEAMHUB_OWNER_PASSWORD:?set TEAMHUB_OWNER_PASSWORD}
+      POSTGRES_DB: teamhub
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teamhub_owner -d teamhub"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  migrate:
+    <<: *api
+    restart: "no"
+    profiles: ["tools"]
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgres://teamhub_owner:${TEAMHUB_OWNER_PASSWORD:?set TEAMHUB_OWNER_PASSWORD}@db:5432/teamhub
+      TEAMHUB_APP_PASSWORD: ${TEAMHUB_APP_PASSWORD:?set TEAMHUB_APP_PASSWORD}
+      TEAMHUB_AGENT_PASSWORD: ${TEAMHUB_AGENT_PASSWORD:?set TEAMHUB_AGENT_PASSWORD}
+    command: ["node", "src/cli/migrate.js"]
+
+  api:
+    <<: *api
+    environment: &api-runtime-env
+      <<: *api-env
+      # 管理页仅使用护栏开关读取状态。
+      AI_EXTERNAL_ENABLED: ${AI_EXTERNAL_ENABLED:-false}
+      AI_REAL_DATA_ALLOWED: ${AI_REAL_DATA_ALLOWED:-false}
+    networks:
+      backend: {}
+      proxy:
+        ipv4_address: ${API_PROXY_IP:-172.30.22.3}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  cli:
+    <<: *api
+    profiles: ["tools"]
+    restart: "no"
+    environment: *api-runtime-env
+
+  worker:
+    <<: *api
+    stop_grace_period: 90s
+    environment: &worker-env
+      <<: *api-env
+      DATABASE_URL_AGENT: postgres://teamhub_agent:${TEAMHUB_AGENT_PASSWORD:?set TEAMHUB_AGENT_PASSWORD}@db:5432/teamhub
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_DAILY_SUMMARY_PI_ENABLED: ${AI_DAILY_SUMMARY_PI_ENABLED:-false}
+      AI_WEEKLY_SUMMARY_PI_ENABLED: ${AI_WEEKLY_SUMMARY_PI_ENABLED:-false}
+      AI_NEXT_DAY_PI_ENABLED: ${AI_NEXT_DAY_PI_ENABLED:-false}
+      AI_CAPABILITY_MINING_PI_ENABLED: ${AI_CAPABILITY_MINING_PI_ENABLED:-false}
+      AI_ASSET_MINING_PI_ENABLED: ${AI_ASSET_MINING_PI_ENABLED:-false}
+      AI_INTAKE_DRAFT_PI_ENABLED: ${AI_INTAKE_DRAFT_PI_ENABLED:-false}
+      AI_RECORD_ASSIST_PI_ENABLED: ${AI_RECORD_ASSIST_PI_ENABLED:-false}
+      AI_RISK_ANALYSIS_PI_ENABLED: ${AI_RISK_ANALYSIS_PI_ENABLED:-false}
+      AI_RISK_SCAN_PI_ENABLED: ${AI_RISK_SCAN_PI_ENABLED:-false}
+      AI_QA_PI_ENABLED: ${AI_QA_PI_ENABLED:-false}
+      OPENAI_LOG: "off" # 禁止 SDK 输出 QA 正文或错误响应内容
+      AI_EXTERNAL_ENABLED: ${AI_EXTERNAL_ENABLED:-false}
+      AI_REAL_DATA_ALLOWED: ${AI_REAL_DATA_ALLOWED:-false}
+    networks:
+      - backend
+      - ai_egress
+    command: ["node", "src/worker.js"]
+
+  eval:
+    <<: *api
+    image: ${TEAMHUB_EVAL_IMAGE:-teamhub-eval:local}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+      target: eval
+    profiles: ["tools"]
+    restart: "no"
+    environment: *worker-env
+    volumes:
+      - type: bind
+        source: ${TEAMHUB_EVAL_CASES_DIR:-../data/evals/cases}
+        target: /app/data/evals-cases
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${TEAMHUB_EVAL_OUTPUT_DIR:-../data/evals/output}
+        target: /app/data/evals
+        bind:
+          create_host_path: false
+    networks:
+      - backend
+      - ai_egress
+
+  web:
+    extends:
+      file: web-${TEAMHUB_WEB_MODE:-direct}.yml
+      service: web-mode
+    image: ${TEAMHUB_WEB_IMAGE:-teamhub-web:local}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+      args:
+        VITE_ICP_RECORD: "${VITE_ICP_RECORD:-}"
+    restart: unless-stopped
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      proxy:
+        ipv4_address: ${CADDY_PROXY_IP:-172.30.22.2}
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  backend:
+    internal: true
+  ai_egress: {}
+  proxy:
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-172.30.22.0/28}
+
+volumes:
+  db:
+  attachments:
+  caddy_data:
+  caddy_config:

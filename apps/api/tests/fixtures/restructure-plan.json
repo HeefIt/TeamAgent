@@ -1,0 +1,53 @@
+{
+  "products": [{ "key": "product", "name": "虚构产品" }],
+  "scopes": [
+    {
+      "key": "release",
+      "kind": "release",
+      "name": "虚构版本",
+      "product": "product",
+      "rootOwner": "虚构重组管理员",
+      "members": ["虚构重组验收负责人"],
+      "activate": true
+    }
+  ],
+  "renameScopes": [{ "existingName": "OA 迁入", "newName": "OA 历史归档" }],
+  "items": [
+    {
+      "key": "archive-middle",
+      "scope": "OA 历史归档",
+      "parent": "trash",
+      "type": "task",
+      "title": "虚构二层任务",
+      "owner": "虚构重组管理员",
+      "status": "cancelled",
+      "oaTaskId": "task-middle"
+    },
+    {
+      "key": "restore-leaf",
+      "scope": "release",
+      "parent": "delivery",
+      "type": "task",
+      "title": "虚构迁入版本的三层任务",
+      "owner": "虚构重组管理员",
+      "oaTaskId": "task-leaf"
+    },
+    {
+      "key": "trash",
+      "scope": "OA 历史归档",
+      "type": "work_package",
+      "title": "任务删除迁移",
+      "owner": "虚构重组管理员"
+    },
+    {
+      "key": "delivery",
+      "scope": "release",
+      "type": "milestone",
+      "title": "虚构交付里程碑",
+      "owner": "虚构重组管理员",
+      "acceptanceOwner": "虚构重组验收负责人",
+      "status": "done"
+    }
+  ],
+  "dependencies": [{ "upstream": "restore-leaf", "downstream": "delivery" }]
+}

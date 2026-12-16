@@ -1,0 +1,6 @@
+{
+  "name": "按周查备忘",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "2026-11-15 那一周的备忘里，虚构测量组约了什么时候讨论台架校准？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["calendar"] }
+}

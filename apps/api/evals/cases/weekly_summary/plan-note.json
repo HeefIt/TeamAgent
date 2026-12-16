@@ -1,0 +1,38 @@
+{
+  "id": "plan-note",
+  "feature": "weekly_summary",
+  "fixture": "../fixture.json",
+  "params": {
+    "audience": {
+      "type": "scope",
+      "id": "13000000-0000-4000-8000-000000000011"
+    },
+    "date": "2026-11-15"
+  },
+  "expect": {
+    "ownerOf": {
+      "13000000-0000-4000-8000-000000000042": "虚构成员甲"
+    }
+  },
+  "output": {
+    "highlights": [],
+    "progress": [
+      {
+        "title": "虚构样机",
+        "scopeId": "r2",
+        "text": "虚构成员甲编写了样机校验脚本并测试了输入边界。",
+        "citations": ["r2", "r3"]
+      }
+    ],
+    "blocked": [],
+    "stillOpen": [],
+    "decisionsNeeded": [],
+    "nextWeek": [],
+    "planNotes": [
+      {
+        "planItemId": "r4",
+        "note": "已有边界测试记录，待确认计划完成情况。"
+      }
+    ]
+  }
+}

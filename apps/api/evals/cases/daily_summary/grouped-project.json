@@ -1,0 +1,31 @@
+{
+  "id": "grouped-project",
+  "feature": "daily_summary",
+  "fixture": "../grouped-project-fixture.json",
+  "params": {
+    "audience": {
+      "type": "team"
+    },
+    "date": "2026-11-15"
+  },
+  "expect": {
+    "groupedRecordIds": [
+      "13000000-0000-4000-8000-000000000041",
+      "13000000-0000-4000-8000-000000000042"
+    ]
+  },
+  "output": {
+    "highlights": [],
+    "progress": [
+      {
+        "title": "虚构样机",
+        "scopeId": "r1",
+        "text": "样机批量校验脚本已编写并完成边界测试。",
+        "citations": ["r1", "r2"]
+      }
+    ],
+    "blocked": [],
+    "stillOpen": [],
+    "decisionsNeeded": []
+  }
+}

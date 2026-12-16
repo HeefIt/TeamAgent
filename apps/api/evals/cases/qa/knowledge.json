@@ -1,0 +1,6 @@
+{
+  "name": "查询已确认的能力",
+  "askerFixtureKey": "fixture-qa-manager",
+  "question": "能力库里谁做过虚构温度台架校准？只查已确认的信息。",
+  "expect": { "kind": "answer", "mustCiteTypes": ["knowledge"] }
+}

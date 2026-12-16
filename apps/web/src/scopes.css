@@ -1,0 +1,190 @@
+.scope-index .scope-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) repeat(2, minmax(0, 1fr));
+  margin-block: 0 16px;
+}
+.scope-index .data-frame table {
+  min-width: 880px;
+}
+.scope-index td:first-child {
+  width: 26%;
+}
+.scope-index td:first-child a {
+  font-weight: 600;
+}
+.scope-index td small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-top: 4px;
+}
+.scope-index td:nth-child(n + 5):not(:last-child) {
+  white-space: nowrap;
+}
+.scope-index td:last-child {
+  max-width: 320px;
+}
+.detail-jumps button {
+  white-space: nowrap;
+}
+.work-item-tree .actions button,
+.scope-index td .actions button {
+  padding: 4px 8px;
+  color: var(--accent);
+  background: var(--selected);
+  min-height: 30px;
+  font-size: 12px;
+}
+.scope-index > .actions {
+  margin-top: 16px;
+  justify-content: center;
+}
+.scope-index form > .card,
+.scope-index form > fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+}
+.scope-index form > fieldset > * {
+  min-width: 0;
+}
+.scope-index form > fieldset > :is(.actions, div, label:has(textarea)) {
+  grid-column: 1 / -1;
+}
+.scope-intro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0 20px;
+}
+.scope-intro h1 {
+  margin: 0;
+}
+.scope-intro p {
+  margin: 0;
+}
+.scope-intro :is(form, section) {
+  width: 100%;
+}
+.scope-detail .milestone-line {
+  gap: 0;
+  padding-left: 0;
+  list-style: none;
+  margin-bottom: 0;
+}
+.scope-detail .milestone-line li {
+  flex: 1;
+  padding: 12px 16px 0 0;
+  position: relative;
+  border-width: 2px;
+}
+.scope-detail .milestone-line li:before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  left: 0;
+  top: -8px;
+}
+.scope-detail .milestone-line p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.scope-work h2 {
+  margin: 0 auto 0 0;
+}
+.scope-work .tree-scroll {
+  max-height: 60dvh;
+  margin-bottom: 0;
+}
+.scope-work .work-item-tree {
+  min-width: 680px;
+  font-size: 13px;
+}
+.scope-work .work-item-tree :is(td, th) {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  padding: 8px;
+}
+.scope-work .work-item-tree th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.scope-work .work-item-tree td:first-child {
+  min-width: 130px;
+}
+.work-item-tree td:last-child {
+  width: 210px;
+}
+.work-item-tree .actions {
+  gap: 4px;
+  align-items: center;
+}
+.work-item-tree .status-control {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.work-item-tree .status-control select {
+  padding: 3px;
+}
+.work-item-tree tbody tr {
+  cursor: pointer;
+}
+.work-item-tree tr[aria-selected="true"] {
+  background: var(--selected);
+}
+.scope-work .preview-trigger {
+  text-align: left;
+  padding: 0;
+  font-weight: 600;
+}
+.item-preview dl {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 8px;
+  margin-block: 16px;
+}
+.item-preview dt {
+  color: var(--muted);
+}
+.item-preview dd {
+  margin: 0;
+}
+.item-preview h3 {
+  margin-top: 16px;
+}
+.item-preview .actions {
+  margin-top: 24px;
+}
+.detail-jumps {
+  display: flex;
+  gap: 12px;
+  overflow: auto;
+  margin-top: var(--gap);
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+@media (max-width: 760px) {
+  .scope-index .scope-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scope-index .scope-filters label:first-child {
+    grid-column: 1 / -1;
+  }
+  .scope-intro h1 {
+    width: 100%;
+  }
+}

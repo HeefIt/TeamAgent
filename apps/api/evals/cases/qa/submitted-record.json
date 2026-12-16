@@ -1,0 +1,6 @@
+{
+  "name": "是否提交日报",
+  "askerFixtureKey": "fixture-qa-lin",
+  "question": "我在 2026-11-16 有没有交梧桐测量项目的日报？交了的话，记录中做了什么？",
+  "expect": { "kind": "answer", "mustCiteTypes": ["records"] }
+}
